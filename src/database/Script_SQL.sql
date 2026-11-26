@@ -77,7 +77,7 @@ SELECT
 	FROM tentativas t
 		JOIN respostas r ON r.tentativa_id = t.id
 		JOIN perguntas p ON p.id = r.pergunta_id
-		JOIN eixos e ON e.fk_eixo = p.eixo_id
+		JOIN eixos e ON e.id = p.fk_eixo
 			WHERE t.fk_usuario = 1
 				GROUP BY e.id, e.codigo, e.nome, e.no_radar
 					ORDER BY e.id;
