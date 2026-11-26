@@ -192,14 +192,16 @@
         document.getElementById("card-head").classList.add("oculto");
 
         document.getElementById("ok-title").textContent = "Olá, " + nome;
-        document.getElementById("ok-text").textContent = texto;
         document.getElementById("panel-ok").classList.remove("oculto");
     }
 
 
-    function entrar() {
+    async function entrar(event) {
+        event.preventDefault();
+
         let email = document.getElementById("login-email").value.trim();
         let senha = document.getElementById("login-senha").value;
+
         let mensagemEmail = "";
         let mensagemSenha = "";
 
@@ -216,10 +218,42 @@
         let emailOk = erro("login-email", mensagemEmail);
         let senhaOk = erro("login-senha", mensagemSenha);
 
-        if (emailOk && senhaOk) {
-            sucesso(email.split("@")[0], "Sua ficha está pronta. Retome o quiz ou veja seus resultados.");
-        } else {
-            document.getElementById("login-geral").textContent = "Confira os campos acima.";
+        if (!emailOk || !senhaOk) {
+            return false;
+        }
+
+        try {
+            const resposta = await fetch("/usuarios/autenticar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    senha: senha
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                document.getElementById("login-geral").textContent =
+                    dados.mensagem || "E-mail ou senha inválidos.";
+                return false;
+            }
+
+            // Salva os dados do usuário
+            sessionStorage.setItem("idUsuario", dados.id);
+            sessionStorage.setItem("nomeUsuario", dados.nome);
+            sessionStorage.setItem("emailUsuario", dados.email);
+
+            sucesso(dados.nome, "Sua ficha está pronta. Retome o quiz ou veja seus resultados.");
+
+        } catch (erroServidor) {
+            console.error(erroServidor);
+
+            document.getElementById("login-geral").textContent =
+                "Erro ao conectar com o servidor.";
         }
 
         return false;
@@ -250,28 +284,23 @@
             mensagemEmail = "E-mail inválido.";
         }
 
-        // Validação da senha
         if (ax_senha.length < 8) {
             mensagemSenha = "A senha precisa ter pelo menos 8 caracteres.";
         }
 
-        // Confirmação da senha
         if (ax_ConfirmaSenha === "" || ax_ConfirmaSenha !== ax_senha) {
             mensagemConfirma = "As senhas não são iguais.";
         }
 
-        // Exibição dos erros
         let nomeOk = erro("cad-nome", mensagemNome);
         let emailOk = erro("cad-email", mensagemEmail);
         let senhaOk = erro("cad-senha", mensagemSenha);
         let confirmaOk = erro("cad-confirma", mensagemConfirma);
 
-        // Interrompe se houver algum erro
         if (!nomeOk || !emailOk || !senhaOk || !confirmaOk) {
             return false;
         }
 
-        // Envio dos dados para o servidor
         try {
             const resposta = await fetch("/usuarios/cadastrar", {
                 method: "POST",
@@ -295,7 +324,6 @@
 
             alert("Cadastro realizado com sucesso!");
 
-            // Volta para a aba de login
             document.getElementById("form-cadastro").reset();
             mostrar("entrar");
 
