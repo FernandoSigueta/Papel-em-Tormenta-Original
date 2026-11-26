@@ -47,7 +47,7 @@
                 <!-- Entrar -->
                 <div id="panel-entrar">
                     <h2>Bem-vindo de volta</h2>
-                    <form id="form-entrar" novalidate onsubmit="return entrar()">
+                    <form id="form-entrar" novalidate onsubmit="return entrar(event)">
                         <div class="field">
                             <label for="login-email">E-mail</label>
                             <div class="control">
@@ -120,7 +120,7 @@
                     <img src="../assets/icone_logo.png" style="height: 10svh; width: 10svh;" class="sigil">
                     <h2 id="ok-title"></h2>
                     <p id="ok-text"></p>
-                    <a class="btn" href="#">Começar o quiz</a>
+                    <a class="btn" href="../dashboard/home_dash.html">Começar o quiz</a>
                     <button class="btn btn--quiet" type="button" onclick="sair()">Sair</button>
                 </div>
             </div>
@@ -181,9 +181,12 @@
     }
 
     function limpar(idCampo) {
-        erro(idCampo, "");
+    erro(idCampo, "");
+
+    if (idCampo.startsWith("login-")) {
         document.getElementById("login-geral").textContent = "";
     }
+}
 
 
     function sucesso(nome, texto) {
@@ -247,7 +250,7 @@
             sessionStorage.setItem("nomeUsuario", dados.nome);
             sessionStorage.setItem("emailUsuario", dados.email);
 
-            sucesso(dados.nome, "Sua ficha está pronta. Retome o quiz ou veja seus resultados.");
+            sucesso(dados.nome, "Pode começar!");
 
         } catch (erroServidor) {
             console.error(erroServidor);
