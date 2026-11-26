@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Relatório</title>
+    <link rel="stylesheet" href="dash.css">
+    <!-- Importação do Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <section id="menu">
+        <button id="botao_menu" onclick="abrir_menu()">
+            <img src="../assets/menu-icon.svg" style="height: 2rem; width: 2rem;">
+        </button>
+
+        <div id="div_menu" class="div_links">
+
+            <div class="div_logo_menu">
+                <div class="icone_logo"><img src="../assets/icone_logo.png" id="logo_menu"></div>
+
+                <div class="texto_logo">
+                    <h1>Fichas em Tormenta </h1>
+                    <span>Estilos de Jogo</span>
+                </div>
+            </div>
+
+            <div class="links_dash">
+                <a href="home_dash.html">
+                    <img src="../assets/dashboard/icone_home.svg" class="icone_menu"> Recepção
+                </a>
+                <a href="perguntas.html">
+                    <img src="../assets/dashboard/icone_perguntas.svg" class="icone_menu"> Perguntas
+                </a>
+                <a href="relatorio.html" class="pagina_atual">
+                    <img src="../assets/dashboard/icone_relatorio_ativo.svg" class="icone_menu"> Relatório
+                </a>
+                <div class="div_botao_sair links_dash">
+                    <a href="../home/index.html"> Sair </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="background_relatorio">
+        <div class="container_relatorio">
+
+            <div class="cabecalho_relatorio">
+                <div class="titulo_relatorio">
+                    <h1>Relatório</h1>
+                </div>
+
+                <div class="acao_refazer">
+                    <a href="perguntas.html" class="botao_refazer">Refazer<br>Teste</a>
+                    <span class="aviso_refazer">Ao gravar um novo teste, este relatório é substituído.</span>
+                </div>
+            </div>
+
+            <div class="grid_kpis">
+                <div class="card_kpi">
+                    <span class="kpi_label">Arquétipo</span>
+                    <h2 class="kpi_valor" id="kpi_arquetipo">O ESTRATEGISTA</h2>
+                    <span class="kpi_subtexto">Seu perfil principal</span>
+                </div>
+
+                <div class="card_kpi">
+                    <span class="kpi_label">Eixo mais forte</span>
+                    <h2 class="kpi_valor" id="kpi_eixo_forte">MECÂNICA</h2>
+                    <span class="kpi_subtexto" id="kpi_nota_forte">4.60 de 5</span>
+                </div>
+
+                <div class="card_kpi">
+                    <span class="kpi_label">Eixo mais fraco</span>
+                    <h2 class="kpi_valor" id="kpi_eixo_fraco">COLABORAÇÃO</h2>
+                    <span class="kpi_subtexto" id="kpi_nota_fraco">2.20 de 5</span>
+                </div>
+
+                <div class="card_kpi">
+                    <span class="kpi_label">Média geral</span>
+                    <h2 class="kpi_valor" id="kpi_media_geral">3.36</h2>
+                    <span class="kpi_subtexto">entre os 8 eixos do radar</span>
+                </div>
+            </div>
+
+            <div class="grid_graficos">
+                <div class="card_grafico">
+                    <h3>Gráfico de Radar</h3>
+                    <div class="wrapper_canvas_radar">
+                        <canvas id="graficoRadar"></canvas>
+                    </div>
+                    <p class="legenda_radar">Notas de 1 (centro) a 5 (borda externa).</p>
+                </div>
+
+                <div class="card_grafico">
+                    <h3>Detalhe por Eixo</h3>
+                    <div class="wrapper_canvas_barras">
+                        <canvas id="graficoEixos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function abrir_menu() {
+            const menu = document.getElementById('div_menu');
+
+            if (menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            } else {
+                menu.classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

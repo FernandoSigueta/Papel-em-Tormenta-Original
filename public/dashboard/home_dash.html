@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dash.css">
+</head>
+
+<body>
+    <section id="menu">
+        <button id="botao_menu" onclick="abrir_menu()">
+            <img src="../assets/menu-icon.svg" style="height: 2rem; width: 2rem;">
+        </button>
+
+        <div id="div_menu" class="div_links">
+
+            <div class="div_logo_menu">
+                <div class="icone_logo"><img src="../assets/icone_logo.png" id="logo_menu"></div>
+
+                <div class="texto_logo">
+                    <h1>Fichas em Tormenta </h1>
+                    <span>Estilos de Jogo</span>
+                </div>
+            </div>
+
+            <div class="links_dash">
+                <a href="home_dash.html" class="pagina_atual">
+                    <img src="../assets/dashboard/icone_home_ativo.svg" class="icone_menu"> Recepção
+                </a>
+                <a href="perguntas.html">
+                    <img src="../assets/dashboard/icone_perguntas.svg" class="icone_menu"> Perguntas
+                </a>
+                <a href="relatorio.html">
+                    <img src="../assets/dashboard/icone_relatorio.svg" class="icone_menu"> Relatório
+                </a>
+            </div>
+
+            <div class="div_botao_sair links_dash">
+                <a href="../home/index.html"> Sair </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="recepcao_usuario">
+        <div class="recepcao_paineis">
+            <div class="recepcao_passos">
+                <div class="recepcao_titulo">
+                    <h1>Bem-vindo, <span id="nome_usuario"></span></h1>
+                    <p>
+                        Esta página é o ambiente inicial, para descobrir seu estilo de jogo ou acessar 
+                        seu relatório de resultados após as perguntas!
+                        <br> <br>
+                        Caso queira navegar livremente, acesse o menu no canto superior esquerdo.
+                    </p>
+                </div>
+                <h2>Passo a Passo</h2>
+
+                <div class="passo">
+                    <div class="passo_numero">1</div>
+                    <div>
+                        <h3>Responda as perguntas</h3>
+                        <p>Leia cada afirmação e marque de 1 (discordo totalmente) a 5 (concordo totalmente).</p>
+                    </div>
+                </div>
+
+                <div class="passo">
+                    <div class="passo_numero">2</div>
+                    <div>
+                        <h3>Grave suas respostas</h3>
+                        <p>Quando terminar o questionário, aperte para gravar suas respostas para salvá-las.</p>
+                    </div>
+                </div>
+
+                <div class="passo">
+                    <div class="passo_numero">3</div>
+                    <div>
+                        <h3>Consulte o relatório</h3>
+                        <p>Veja seu arquétipo, o gráfico de radar, os indicadores e os detalhes do seu estilo de jogo.
+                        </p>
+                    </div>
+                </div>
+                <div class="recepcao_acao">
+                    <a href="perguntas.html" class="botao_comecar">Começar as perguntas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function abrir_menu() {
+            const menu = document.getElementById('div_menu');
+
+            if (menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            } else {
+                menu.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

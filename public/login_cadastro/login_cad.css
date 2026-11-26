@@ -1,0 +1,389 @@
+* {
+    box-sizing: border-box;
+}
+ 
+@font-face {
+    font-family: "tormenta";
+    src: url(../fonts/Tormenta.ttf) format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+ 
+:root {
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+ 
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+ 
+body {
+    margin: 0;
+    padding: 0;
+    font: 1svh 'tormenta';
+    background: #fff;
+    color: #000
+}
+ 
+img {
+    max-width: 100%
+}
+ 
+[hidden]:not([hidden=until-found i]) {
+    display: none !important
+}
+ 
+ 
+/*
+    <!--  ----------  -->
+    <!--    HEADER    -->
+    <!--  ----------  -->
+*/
+ 
+header {
+    width: 100%;
+    height: 6rem;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+ 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #211A19;
+ 
+    padding: 1rem 2rem;
+}
+ 
+.logo_header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+ 
+#logo_header {
+    height: 4.5rem;
+}
+ 
+.icone_logo {
+    font-size: 40px;
+    color: #C18A43;
+}
+ 
+.texto_logo h1 {
+    font-family: 'tormenta';
+    font-size: 22px;
+    color: #F0D8AE;
+    margin: 0;
+}
+ 
+.texto_logo span {
+    font-size: 0.68rem;
+    color: #C9A979;
+}
+ 
+.navegacao_header {
+    display: flex;
+    align-items: center;
+    gap: 1.87rem;
+}
+ 
+.navegacao_header a {
+    text-decoration: none;
+    color: #E8D7BF;
+    font-family: 'tormenta';
+    font-size: 0.74rem;
+    transition: 0.3s;
+}
+ 
+.navegacao_header a:hover {
+    color: #D7A65D;
+}
+ 
+.botao_login {
+    background-color: #8F3029;
+    padding: 0.68rem 1.43rem;
+    border-radius: 0.4rem;
+    color: white;
+}
+ 
+.botao_login_principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5svh;
+    padding: 1rem 2rem;
+    background: linear-gradient(#B32632, #8F2029);
+ 
+    border: 0.1rem solid #D7A65D;
+    border-radius: 0.4rem;
+    color: #F0D8AE;
+    font-family: 'tormenta', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    width: 20svh;
+ 
+    transition: 0.3s ease;
+}
+ 
+.navegacao_header .botao_login:hover {
+    background-color: #B34437;
+}
+ 
+/*
+    <!--  ----------  -->
+    <!--  FIM HEADER  -->
+    <!--  ----------  -->
+*/
+ 
+.background_login {
+    min-height: calc(100svh - 6rem);
+ 
+    background-image:
+        linear-gradient(to right,
+            rgba(25, 18, 18, 0.95),
+            rgba(25, 18, 18, 0.55),
+            rgba(25, 18, 18, 0.1)),
+        url("../assets/textura_de_papel.jpg");
+ 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+}
+ 
+.card_login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+ 
+    background-color: #211A19;
+ 
+    width: 50svh;
+    height: 55svh;
+ 
+    border-radius: 2%;
+    border: 0.1svh solid #D7A65D;
+}
+ 
+ 
+/*
+    ----------------------------------
+    CARD DE LOGIN / CADASTRO
+    ----------------------------------
+*/
+
+/* Classe usada pelo JavaScript para esconder um bloco */
+.oculto {
+    display: none !important;
+}
+
+/* O card */
+.card {
+    font-size: 0.938rem;
+    width: 100%;
+    max-width: 26.25rem;
+    background-color: #211A19;
+    border: 0.094rem solid #B8892F;
+    border-radius: 0.844rem;
+    overflow: hidden;
+    box-shadow: 0 1.406rem 3.75rem rgba(0, 0, 0, 0.55);
+    position: relative;
+    top: -5svh;
+}
+
+/* Faixa vermelha com as duas abas */
+.card_head {
+    background-color: #8F1F2A;
+    border-bottom: 1px solid #E8C27A;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.tab {
+    font-family: 'tormenta';
+    font-size: 0.769rem;
+    letter-spacing: 0.054rem;
+    text-transform: uppercase;
+    color: #D9C3A3;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 1.153rem 0.692rem 0.923rem;
+    cursor: pointer;
+}
+
+.tab:hover {
+    color: #E8C27A;
+}
+
+/* Aba selecionada (classe "ativa" colocada pelo JavaScript) */
+.tab.ativa {
+    color: #E8C27A;
+    border-bottom-color: #E8C27A;
+}
+
+.card_body {
+    padding: 0.938rem 0.938rem 1.641rem;
+}
+
+.card_body h2 {
+    font-family: 'tormenta';
+    font-weight: normal;
+    font-size: 1.453rem;
+    letter-spacing: 0.058rem;
+    text-transform: uppercase;
+    color: #B8892F;
+    margin: 0 0 1.38rem;
+}
+
+form {
+    display: grid;
+    gap: 1.031rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.422rem;
+}
+
+.field label {
+    font-family: 'tormenta';
+    font-size: 0.656rem;
+    letter-spacing: 0.052rem;
+    text-transform: uppercase;
+    color: #E8C27A;
+}
+
+/* Caixa que envolve o campo (serve para posicionar o botão Mostrar) */
+.control {
+    position: relative;
+    display: flex;
+}
+
+.control input {
+    width: 100%;
+    font-family: 'tormenta';
+    font-size: 0.984rem;
+    color: #F1E0C3;
+    background-color: #181111;
+    border: 1px solid #7A5C28;
+    border-radius: 0.492rem;
+    padding: 0.689rem 0.836rem;
+}
+
+.control input::placeholder {
+    color: #8C7A5E;
+}
+
+.control input:hover {
+    border-color: #B8892F;
+}
+
+.control input:focus {
+    outline: none;
+    border-color: #E8C27A;
+}
+
+/* Campo com erro (classe "invalido" colocada pelo JavaScript) */
+.control input.invalido {
+    border-color: #FFB4A8;
+}
+
+/* Campos de senha: espaço à direita para o botão Mostrar */
+.control--pw input {
+    padding-right: 4.33rem;
+}
+
+.reveal {
+    position: absolute;
+    right: 0.378rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'tormenta';
+    font-size: 0.581rem;
+    letter-spacing: 0.035rem;
+    text-transform: uppercase;
+    color: #E8C27A;
+    background: none;
+    border: 0;
+    padding: 0.465rem;
+    cursor: pointer;
+}
+
+.reveal:hover {
+    text-decoration: underline;
+}
+
+/* Mensagens de erro (somem sozinhas quando estão vazias) */
+.error {
+    margin: 0;
+    font-size: 0.891rem;
+    color: #FFB4A8;
+}
+
+.error:empty {
+    display: none;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    font-family: 'tormenta';
+    font-size: 0.844rem;
+    letter-spacing: 0.068rem;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    color: #E8C27A;
+    background: linear-gradient(#B0303A, #861D26);
+    border: 1px solid #E8C27A;
+    border-radius: 0.464rem;
+    padding: 0.928rem 1.308rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: linear-gradient(#C03A45, #962730);
+}
+
+.btn--quiet {
+    background: none;
+    border-color: #7A5C28;
+    color: #CDB894;
+}
+
+.btn--quiet:hover {
+    background: none;
+    border-color: #B8892F;
+}
+
+/* Tela de sucesso */
+.welcome {
+    display: grid;
+    gap: 0.844rem;
+    text-align: center;
+}
+
+.welcome h2 {
+    margin: 0;
+}
+
+.welcome .sigil {
+    width: 3.75rem;
+    height: 3.75rem;
+    margin: 0 auto;
+}
+
+.welcome p {
+    margin: 0;
+    color: #CDB894;
+}

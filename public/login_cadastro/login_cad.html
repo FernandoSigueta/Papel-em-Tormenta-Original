@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro</title>
+    <link rel="icone_logo" type="image/png" href="../assets/icone_logo.png">
+    <link rel="stylesheet" href="login_cad.css">
+</head>
+
+<body>
+    <!--  ----------  -->
+    <!--    HEADER    -->
+    <!--  ----------  -->
+
+    <header>
+        <div class="header_div">
+            <div class="logo_header">
+                <div class="icone_logo"><img src="../assets/icone_logo.png" id="logo_header"></div>
+
+                <div class="texto_logo">
+                    <h1>Fichas em Tormenta </h1>
+                    <span>Estilos de Jogo</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navegacao_header">
+            <a href="../home/index.html" class="active">Início</a>
+            <a href="login_cad.html" class="botao_login">Login/Cadastro</a>
+        </nav>
+    </header>
+
+    <!--  ----------  -->
+    <!--  FIM HEADER  -->
+    <!--  ----------  -->
+
+    <section class="background_login">
+        <section class="card">
+            <div class="card_head" id="card-head">
+                <button class="tab ativa" id="tab-entrar" type="button" onclick="mostrar('entrar')">Entrar</button>
+                <button class="tab" id="tab-cadastro" type="button" onclick="mostrar('cadastro')">Criar conta</button>
+            </div>
+
+            <div class="card_body">
+                <!-- Entrar -->
+                <div id="panel-entrar">
+                    <h2>Bem-vindo de volta</h2>
+                    <form id="form-entrar" novalidate onsubmit="return entrar()">
+                        <div class="field">
+                            <label for="login-email">E-mail</label>
+                            <div class="control">
+                                <input id="login-email" name="email" type="email" autocomplete="email"
+                                    placeholder="aventureiro@taverna.com" oninput="limpar('login-email')">
+                            </div>
+                            <p class="error" id="login-email-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="login-senha">Senha</label>
+                            <div class="control control--pw">
+                                <input id="login-senha" name="senha" type="password" autocomplete="current-password"
+                                    placeholder="Sua senha" oninput="limpar('login-senha')">
+                                <button class="reveal" id="btn-login-senha" type="button"
+                                    onclick="mostrarSenha('login-senha', 'btn-login-senha')">Mostrar</button>
+                            </div>
+                            <p class="error" id="login-senha-err"></p>
+                        </div>
+                        <p class="error" id="login-geral"></p>
+                        <button class="btn" type="submit">Entrar</button>
+                    </form>
+                </div>
+
+                <!-- Criar conta -->
+                <div id="panel-cadastro" class="oculto">
+                    <h2>Crie sua ficha</h2>
+                    <form id="form-cadastro" novalidate onsubmit="return cadastrar()">
+                        <div class="field">
+                            <label for="cad-nome">Nome de aventureiro</label>
+                            <div class="control">
+                                <input id="cad-nome" name="nome" type="text" autocomplete="nickname"
+                                    placeholder="Ex.: Trov, o Curioso" oninput="limpar('cad-nome')">
+                            </div>
+                            <p class="error" id="cad-nome-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="cad-email">E-mail</label>
+                            <div class="control">
+                                <input id="cad-email" name="email" type="email" autocomplete="email"
+                                    placeholder="rpg@email.com" oninput="limpar('cad-email')">
+                            </div>
+                            <p class="error" id="cad-email-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="cad-senha">Senha</label>
+                            <div class="control control--pw">
+                                <input id="cad-senha" name="senha" type="password" autocomplete="new-password"
+                                    placeholder="Mínimo de 8 caracteres" oninput="limpar('cad-senha')">
+                                <button class="reveal" id="btn-cad-senha" type="button"
+                                    onclick="mostrarSenha('cad-senha', 'btn-cad-senha')">Mostrar</button>
+                            </div>
+                            <p class="error" id="cad-senha-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="cad-confirma">Confirmar senha</label>
+                            <div class="control control--pw">
+                                <input id="cad-confirma" name="confirma" type="password" autocomplete="new-password"
+                                    placeholder="Repita a senha" oninput="limpar('cad-confirma')">
+                                <button class="reveal" id="btn-cad-confirma" type="button"
+                                    onclick="mostrarSenha('cad-confirma', 'btn-cad-confirma')">Mostrar</button>
+                            </div>
+                            <p class="error" id="cad-confirma-err"></p>
+                        </div>
+                        <button class="btn" type="submit">Criar conta</button>
+                    </form>
+                </div>
+
+                <!-- Sucesso -->
+                <div id="panel-ok" class="welcome oculto">
+                    <img src="../assets/icone_logo.png" style="height: 10svh; width: 10svh;" class="sigil">
+                    <h2 id="ok-title"></h2>
+                    <p id="ok-text"></p>
+                    <a class="btn" href="#">Começar o quiz</a>
+                    <button class="btn btn--quiet" type="button" onclick="sair()">Sair</button>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+</body>
+
+<script>
+    // ------------------------------------------------------------
+    // Troca entre as abas "Entrar" e "Criar conta"
+    // ------------------------------------------------------------
+    function mostrar(qual) {
+        document.getElementById("panel-ok").classList.add("oculto");
+        document.getElementById("card-head").classList.remove("oculto");
+
+        if (qual === "entrar") {
+            document.getElementById("panel-entrar").classList.remove("oculto");
+            document.getElementById("panel-cadastro").classList.add("oculto");
+            document.getElementById("tab-entrar").classList.add("ativa");
+            document.getElementById("tab-cadastro").classList.remove("ativa");
+        } else {
+            document.getElementById("panel-cadastro").classList.remove("oculto");
+            document.getElementById("panel-entrar").classList.add("oculto");
+            document.getElementById("tab-cadastro").classList.add("ativa");
+            document.getElementById("tab-entrar").classList.remove("ativa");
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Botão Mostrar / Ocultar senha
+    // ------------------------------------------------------------
+    function mostrarSenha(idCampo, idBotao) {
+        let campo = document.getElementById(idCampo);
+        let botao = document.getElementById(idBotao);
+
+        if (campo.type === "password") {
+            campo.type = "text";
+            botao.textContent = "Ocultar";
+        } else {
+            campo.type = "password";
+            botao.textContent = "Mostrar";
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Erros: escreve a mensagem embaixo do campo e pinta a borda.
+    // Devolve true se não há erro e false se há.
+    // ------------------------------------------------------------
+    function erro(idCampo, mensagem) {
+        let campo = document.getElementById(idCampo);
+        let texto = document.getElementById(idCampo + "-err");
+
+        texto.textContent = mensagem;
+
+        if (mensagem === "") {
+            campo.classList.remove("invalido");
+            return true;
+        } else {
+            campo.classList.add("invalido");
+            return false;
+        }
+    }
+
+    // Apaga o erro de um campo quando a pessoa volta a digitar
+    function limpar(idCampo) {
+        erro(idCampo, "");
+        document.getElementById("login-geral").textContent = "";
+    }
+
+    // ------------------------------------------------------------
+    // Tela de sucesso
+    // ------------------------------------------------------------
+    function sucesso(nome, texto) {
+        document.getElementById("panel-entrar").classList.add("oculto");
+        document.getElementById("panel-cadastro").classList.add("oculto");
+        document.getElementById("card-head").classList.add("oculto");
+
+        document.getElementById("ok-title").textContent = "Olá, " + nome;
+        document.getElementById("ok-text").textContent = texto;
+        document.getElementById("panel-ok").classList.remove("oculto");
+    }
+
+    // ------------------------------------------------------------
+    // Enviar o formulário de login
+    // ------------------------------------------------------------
+    function entrar() {
+        let email = document.getElementById("login-email").value.trim();
+        let senha = document.getElementById("login-senha").value;
+        let mensagemEmail = "";
+        let mensagemSenha = "";
+
+        if (email === "") {
+            mensagemEmail = "Digite seu e-mail.";
+        } else if (!emailValido(email)) {
+            mensagemEmail = "Esse e-mail não parece válido.";
+        }
+
+        if (senha === "") {
+            mensagemSenha = "Digite sua senha.";
+        }
+
+        let emailOk = erro("login-email", mensagemEmail);
+        let senhaOk = erro("login-senha", mensagemSenha);
+
+        if (emailOk && senhaOk) {
+            sucesso(email.split("@")[0], "Sua ficha está pronta. Retome o quiz ou veja seus resultados.");
+        } else {
+            document.getElementById("login-geral").textContent = "Confira os campos acima.";
+        }
+
+        return false; // impede a página de recarregar
+    }
+
+    // ------------------------------------------------------------
+    // Enviar o formulário de cadastro
+    // ------------------------------------------------------------
+    function cadastrar() {
+        let nome = document.getElementById("cad-nome").value.trim();
+        let email = document.getElementById("cad-email").value.trim();
+        let senha = document.getElementById("cad-senha").value;
+        let confirma = document.getElementById("cad-confirma").value;
+        let mensagemNome = "";
+        let mensagemEmail = "";
+        let mensagemSenha = "";
+        let mensagemConfirma = "";
+
+        if (nome.length < 3) {
+            mensagemNome = "Use pelo menos 3 caracteres.";
+        }
+
+        if (email === "") {
+            mensagemEmail = "Digite seu e-mail.";
+        }
+
+        if (senha.length < 8) {
+            mensagemSenha = "A senha precisa ter pelo menos 8 caracteres.";
+        }
+
+        if (confirma === "" || confirma !== senha) {
+            mensagemConfirma = "As senhas não são iguais.";
+        }
+
+        let nomeOk = erro("cad-nome", mensagemNome);
+        let emailOk = erro("cad-email", mensagemEmail);
+        let senhaOk = erro("cad-senha", mensagemSenha);
+        let confirmaOk = erro("cad-confirma", mensagemConfirma);
+
+        if (nomeOk && emailOk && senhaOk && confirmaOk) {
+            sucesso(nome, "Sua conta foi criada. Faça o quiz para descobrir seu arquétipo de jogador.");
+        }
+
+        return false; // impede a página de recarregar
+    }
+
+    // ------------------------------------------------------------
+    // Botão Sair da tela de sucesso: limpa tudo e volta ao login
+    // ------------------------------------------------------------
+    function sair() {
+        document.getElementById("form-entrar").reset();
+        document.getElementById("form-cadastro").reset();
+
+        // volta as senhas para o modo escondido
+        document.getElementById("login-senha").type = "password";
+        document.getElementById("cad-senha").type = "password";
+        document.getElementById("cad-confirma").type = "password";
+        document.getElementById("btn-login-senha").textContent = "Mostrar";
+        document.getElementById("btn-cad-senha").textContent = "Mostrar";
+        document.getElementById("btn-cad-confirma").textContent = "Mostrar";
+
+        mostrar("entrar");
+    }
+</script>
+
+</html>
