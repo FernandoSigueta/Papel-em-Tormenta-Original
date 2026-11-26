@@ -8,7 +8,7 @@ CREATE TABLE usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
-  senha_hash VARCHAR(255) NOT NULL,
+  senha VARCHAR(255) NOT NULL,
   dt_criacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -48,36 +48,3 @@ CREATE TABLE respostas (
   FOREIGN KEY (tentativa_id) REFERENCES tentativas(id),
   FOREIGN KEY (pergunta_id) REFERENCES perguntas(id)
 );
-
--- Comando para refazer o teste:
--- Se o usuario clicar em refazer teste os seguintes comandos devem ser ativados juntamente com os selects novos
-
-DELETE FROM respostas 
-	WHERE tentativa_id = (SELECT id FROM tentativas WHERE fk_usuario = 1);
-
-DELETE FROM tentativas
-	WHERE fk_usuario = 1;
-    
--- A partir deste ponto é só realizar o novo insert, esses deletes serão ativados sempre que o botão gravar no site for apertado!
-
-
-/* SELECT dos eixos:*/
-
-SELECT 
-    e.id AS eixo_id,
-    e.codigo,
-    e.nome,
-    e.no_radar,
-    ROUND(AVG(
-        CASE 
-            WHEN p.invertida = TRUE THEN (6 - r.valor) 
-            ELSE r.valor 
-        END
-    ), 2) AS media_pontuacao
-	FROM tentativas t
-		JOIN respostas r ON r.tentativa_id = t.id
-		JOIN perguntas p ON p.id = r.pergunta_id
-		JOIN eixos e ON e.id = p.fk_eixo
-			WHERE t.fk_usuario = 1
-				GROUP BY e.id, e.codigo, e.nome, e.no_radar
-					ORDER BY e.id;
