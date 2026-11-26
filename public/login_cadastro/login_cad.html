@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login e Cadastro</title>
     <link rel="icone_logo" type="image/png" href="../assets/icone_logo.png">
-    <link rel="stylesheet" href="login_cad.css">
+    <link rel="stylesheet" href="/public/login_cadastro/login_cad.css">
 </head>
 
 <body>
@@ -240,10 +240,10 @@
     // Enviar o formulário de cadastro
     // ------------------------------------------------------------
     function cadastrar() {
-        let nome = document.getElementById("cad-nome").value.trim();
-        let email = document.getElementById("cad-email").value.trim();
-        let senha = document.getElementById("cad-senha").value;
-        let confirma = document.getElementById("cad-confirma").value;
+        let ax_nome = document.getElementById("cad-nome").value.trim();
+        let ax_email = document.getElementById("cad-email").value.trim();
+        let ax_senha = document.getElementById("cad-senha").value;
+        let ax_ConfirmaSenha = document.getElementById("cad-confirma").value;
         let mensagemNome = "";
         let mensagemEmail = "";
         let mensagemSenha = "";
@@ -275,6 +275,43 @@
         }
 
         return false; // impede a página de recarregar
+
+        fetch('/usuarios/cadastrar', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                nomeServer: ax_Nome,
+                emailServer: ax_Email,
+                senhaServer: ax_Senha,
+                confirmarSenhaServer: ax_ConfirmaSenha
+            })
+        }).then(function (resposta) {
+
+            if (resposta.ok) {
+                resposta.json().then(json => {
+                    sessionStorage.user_nome = json.nome;
+                    sessionStorage.user_email = json.email;
+
+                    setTimeout(function () {
+                        window.location = "/public/login.html";
+                    }, 1000);
+                });
+
+            } else {
+                console.log("Houve um erro ao tentar realizar o cadastro");
+
+                resposta.text().then(texto => {
+                    console.error(texto);
+                    alert("Não foi possível cadastrar: " + texto);
+                });
+            }
+
+        }).catch(function (erro) {
+            console.error("Erro ao conectar com o servidor:", erro);
+            alert("Não foi possível conectar com o servidor. Tente novamente em instantes.");
+        });
     }
 
     // ------------------------------------------------------------
